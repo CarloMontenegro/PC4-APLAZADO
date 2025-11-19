@@ -1,0 +1,92 @@
+/* ---- CONTENEDOR DEL CARRUSEL ---- */
+.carousel {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    margin: 80px auto; /* 👈 Ajusta para bajarlo */
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+/* ---- SLIDES ---- */
+.slides {
+    display: flex;
+    width: 400%;
+    height: 100%;
+    transition: transform 0.6s ease-in-out;
+}
+
+.slides img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.95);
+    transition: transform 0.7s ease, filter 0.4s ease;
+}
+
+.slides img:hover {
+    transform: scale(1.05);
+    filter: brightness(1);
+}
+
+/* ---- BOTONES ---- */
+.prev, .next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    border: none;
+    background: rgba(0,0,0,0.35);
+    color: white;
+    font-size: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.prev:hover, .next:hover {
+    background: rgba(0,0,0,0.7);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.prev { left: 15px; }
+.next { right: 15px; }
+
+/* ---- INDICADORES ---- */
+.indicators {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+}
+
+.indicators span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    transition: background 0.3s ease, transform 0.3s ease;
+    cursor: pointer;
+}
+
+.indicators .active {
+    background: white;
+    transform: scale(1.3);
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 600px) {
+    .prev, .next {
+        width: 42px;
+        height: 42px;
+        font-size: 22px;
+    }
+}
